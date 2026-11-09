@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import type { Todo } from "../types";
-import { doublePoints, filterBigTasks, totalXp, mergeDays, toggleTodo, deleteTodo, renameTodo} from "./functions";
+import { doublePoints, filterBigTasks, totalXp, mergeDays, toggleTodo, deleteTodo, renameTodo, totalXpOfFinishedTodos} from "./functions";
 
 describe("XP array drills", () => {
     it("doubles each point", () => {
@@ -54,11 +54,12 @@ describe("XP array drills", () => {
         expect(todos[0].description).toBe("kitchen");
     });
 
-    // it("calculates total exp of finished todos", () => {
-    //     const todos: Todo[] = [
-    //         { id: "a", description: "kitchen", done: false, difficulty: "easy" },
-    //         { id: "b", description: "taxes", done: false, difficulty: "hard" },
-    //         { id: "c", description: "bathroom", done: true, difficulty: "medium" },
-    //     ];
-    // });
+   it("sums XP of done todos only", () => {
+        const todos: Todo[] = [
+            { id: "a", description: "kitchen", done: true,  difficulty: "easy" },   // 10
+            { id: "b", description: "taxes",   done: false, difficulty: "hard" },   // 0 (not done!)
+            { id: "c", description: "laundry", done: true,  difficulty: "medium" }, // 25
+        ];
+        expect(totalXpOfFinishedTodos(todos)).toBe(35);
+    });
 });
