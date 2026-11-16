@@ -1,0 +1,11 @@
+.todos {
+    > li {
+
+        &.done {
+
+            .todo-item {
+                background-color: red;
+            }
+        }
+    }
+}
