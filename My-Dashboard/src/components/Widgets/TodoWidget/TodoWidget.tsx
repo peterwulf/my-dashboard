@@ -1,17 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { addTodo, toggleTodo, deleteTodo } from "../../../utils/functions";
 import type { Todo } from "../../../types";
 
 import "./TodoWidget.css";
 
 export function TodoWidget() {
-    const [todos, setTodos] = useState<Todo[]>([]);
+    const [todos, setTodos] = useState<Todo[]>(() => {
+        const stored = localStorage.getItem("todos");
+        return stored ? JSON.parse(stored) : [];
+    });
+
     const [text, setText] = useState("");
 
     function handleAdd() {
         setTodos(addTodo(todos, text));
         setText("");
     }
+
+    useEffect(() => {
+        localStorage.setItem("todos", JSON.stringify(todos));
+    }, [todos]); 
 
     return (
         <>
@@ -28,7 +36,7 @@ export function TodoWidget() {
                 <ul className="todos">
                     {todos.map(todo => 
                         <li key={todo.id} className={todo.done ? "done" : "open" }>
-                            <button className="todo-item" onClick={() => setTodos(toggleTodo(todos, todo.id))}>{todo.description}</button>
+                            <button className="todo-item" onClick={() => setTodos(toggleTodo(todos, todo.id))} aria-pressed={todo.done}>{todo.description}</button>
                             <button onClick={() => setTodos(deleteTodo(todos, todo.id))} aria-label="Delete Todo">X</button>
                         </li>
                     )}
